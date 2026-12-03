@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 向导 — AI 赚钱工具包</title>
-<meta name="description" content="AI 一步步引导你做简历优化、内容生成、聊天机器人、商品上架、虚拟助理 5 个系统，实时给方案。">
+<meta name="description" content="AI 向导:说清你做什么生意,给出一条能落地的路径。覆盖 AI 简历优化器、内容生成器、聊天机器人、商品上架、虚拟助理。">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%); min-height: 100vh; color: #1a1a1a; }
@@ -449,25 +449,25 @@ function showPaywall() {
   const sys = SYSTEMS[currentSystem];
   paywall.innerHTML = `
     <h2>🔓 解锁完整 AI 向导</h2>
-    <p>你已经用完免费体验。完整 AI 向导按你买的档位给月度对话额度 + 完整方案输出 + 永久保存。</p>
-    <div class="price">¥37.5 <small>/ 单系统档</small></div>
+    <p>你已经用完免费体验。完整 AI 向导按你买的档位给月度对话额度 + 完整方案输出。</p>
+    <div class="price">¥37.5 <small>/ Starter 档</small></div>
     <ul class="paywall-features">
-      <li>50 次/月 对话额度（单系统档）</li>
+      <li>50 次/月 对话额度（Starter 档）</li>
       <li>完整方案输出（可保存/可复制）</li>
       <li>${sys.name} 专项 AI 向导</li>
       <li>资料包终身更新</li>
       <li>优先支持（24 小时内回复）</li>
     </ul>
     <p style="margin-top: 20px;">或者</p>
-    <div class="price" style="font-size: 1.5rem;">¥187.5 <small>/ 完整 5 系统包</small></div>
-    <p style="font-size: 0.85rem; opacity: 0.85;">5 个系统全开 + 300 次/月 对话额度 + 定价与收款指南 + 演示视频与截图</p>
+    <div class="price" style="font-size: 1.5rem;">¥187.5 <small>/ Pro 完整 5 系统包</small></div>
+    <p style="font-size: 0.85rem; opacity: 0.85;">300 次/月 对话额度 + 定价与收款指南 + 演示视频与截图</p>
     <div style="margin-top: 20px;">
       <a href="https://afdian.com/a/hzylw" class="cta" target="_blank">¥29 解锁 ${sys.name} →</a>
     </div>
     <p style="margin-top: 16px; font-size: 0.85rem; opacity: 0.85;">
-      白标转售版 ¥499：<a href="https://afdian.com/item/147e19367eb611f186835254001e7c00" style="color: white; text-decoration: underline;" target="_blank">立即解锁 →</a>
+      白标转售版(Agency)¥499：<a href="https://afdian.com/item/147e19367eb611f186835254001e7c00" style="color: white; text-decoration: underline;" target="_blank">立即解锁 →</a>
     </p>
-    <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.85;">完整 5 系统包 ¥199：<a href="https://afdian.com/item/bcd21ca07eb511f18ad852540025c377" style="color: white; text-decoration: underline;" target="_blank">立即解锁 →</a></p>
+    <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.85;">Pro 完整 5 系统包 ¥199：<a href="https://afdian.com/item/bcd21ca07eb511f18ad852540025c377" style="color: white; text-decoration: underline;" target="_blank">立即解锁 →</a></p>
     <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">付款后刷新页面输入"已付款"自动解锁（演示模式）</p>
   `;
   container.appendChild(paywall);
