@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lwy907919-a11y.github.io/ai-money-kit-cn/sitemap.xml
+Sitemap: https://aimk-cn.pages.dev/sitemap.xml
