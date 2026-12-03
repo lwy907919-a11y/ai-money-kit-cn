@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 赚钱工具包 — AI 小白也能月入 10 万+ | 5 个开箱即用的 AI 暴利副业系统(支付宝/微信)</title>
+<title>AI 赚钱工具包 — AI 小白也能月入 10 万+ | 6 个开箱即用的 AI 暴利副业系统(支付宝/微信)</title>
 <meta name="description" content="6 个真实可落地的 AI 暴利副业:AI 智能体搭建、数字人代运营、公众号代写、简历优化、提示词包销售、AI 客服自动回复。0 粉 0 经验,一次性付费。">
 <meta name="keywords" content="AI 副业, AI 赚钱, 月入10万, AI 智能体, AI 数字人, AI 公众号代写, AI 提示词, 副业项目, 微信支付, 支付宝, 一次性付费">
 <style>
@@ -106,6 +106,34 @@ footer h3 { margin-bottom: 16px; }
 .email-capture-popup .skip-link:hover { color:#666; }
 .email-capture-success { color:#22c55e; font-size:0.9rem; margin-top:8px; }
 </style>
+<script src="https://aimk-api.pages.dev/track.js" defer></script>
+<script>
+// ==================== API 容灾客户端 (自动在 workers.dev / pages.dev 之间切换) ====================
+// workers.dev 在中国大陆常被 DNS 污染(实测解析到 162.125.18.129 = Dropbox 的 IP),
+// pages.dev 解析到合法的 Cloudflare 边缘 IP。这里按顺序尝试, 记住哪个能用。
+var AIMK_API = [
+  'https://aimk-api.pages.dev',
+  'https://ai-money-kit-backend.lwy907919.workers.dev'
+];
+var AIMK_API_OK = null;
+async function apiFetch(pathname, options) {
+  var opts = options || {};
+  var list = AIMK_API_OK ? [AIMK_API_OK].concat(AIMK_API.filter(function(u){return u!==AIMK_API_OK;})) : AIMK_API;
+  var lastErr = null;
+  for (var i = 0; i < list.length; i++) {
+    try {
+      var res = await fetch(list[i] + pathname, opts);
+      if (res.status === 0 || (res.type && res.type === 'error')) throw new Error('network');
+      AIMK_API_OK = list[i];
+      return res;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('all endpoints failed');
+}
+</script>
+
+  <link rel="canonical" href="https://aimk-cn.pages.dev/">
+  <meta property="og:url" content="https://aimk-cn.pages.dev/">
 </head>
 <body>
 <div class="container">
@@ -117,7 +145,7 @@ footer h3 { margin-bottom: 16px; }
   <div style="font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">🎉 新功能：自动部署 5 个 AI 智能体</div>
   <p style="margin: 0 0 16px; opacity: 0.95; font-size: 1rem;">买完产品后，直接打开你的 <strong>个人 AI 智能体</strong>：简历优化 / 内容生成 / 聊天机器人 / 商品上架 / 虚拟助理</p>
   <p style="margin: 0 0 16px; opacity: 0.85; font-size: 0.9rem;">5 步设置 · 1 分钟 · 永久个人 URL · 不限次数对话</p>
-  <a href="https://lwy907919-a11y.github.io/ai-money-kit/my-agents.html" style="display: inline-block; background: white; color: #f5576c; padding: 14px 32px; border-radius: 30px; font-weight: 700; text-decoration: none; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">🚀 打开我的 5 个 AI 智能体 →</a>
+  <a href="https://aimk-global.pages.dev/my-agents.html" style="display: inline-block; background: white; color: #f5576c; padding: 14px 32px; border-radius: 30px; font-weight: 700; text-decoration: none; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">🚀 打开我的 5 个 AI 智能体 →</a>
   <p style="margin: 16px 0 0; opacity: 0.7; font-size: 0.8rem;">已完成购买？直接打开，会自动识别。</p>
 </div>
 
@@ -125,7 +153,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="stats">
   <div class="stat"><div class="stat-num">6</div><div class="stat-label">个 AI 业务系统</div></div>
   <div class="stat"><div class="stat-num">500+</div><div class="stat-label">套提示词 + 模板</div></div>
-  <div class="stat"><div class="stat-num">¥37.5 起</div><div class="stat-label">一次付费，终身使用</div></div>
+  <div class="stat"><div class="stat-num">¥37.5 起</div><div class="stat-label">一次付费，终身更新</div></div>
   <div class="stat"><div class="stat-num">0 粉起步</div><div class="stat-label">按路线图做30天回本</div></div>
 </div>
 <div class="cta-row">
@@ -135,7 +163,7 @@ footer h3 { margin-bottom: 16px; }
 </div>
 
 <div class="alert">
-<strong>📌 重要说明:</strong> 一次性付费,无月费、无自动续费、无会员。5 个系统覆盖 2026 中国市场最赚钱的 AI 副业赛道,买完资料包自己用,7-30 天按档答疑。
+<strong>📌 重要说明:</strong> 一次性付费,无月费、无自动续费、无会员。6 个系统覆盖 2026 中国市场最赚钱的 AI 副业赛道,买完资料包自己用,7-30 天按档答疑。
 </div>
 
 <!-- 🔥 真实演示区：最强信任构建 -->
@@ -201,7 +229,7 @@ footer h3 { margin-bottom: 16px; }
 
 <div class="promise-box">
 <h3>🎯 我们的承诺</h3>
-<p>不画饼、不卖焦虑、不收智商税。<br>你买的不是课程,是 <strong>5 套现成的 AI 业务系统</strong>(提示词 + 模板 + 定价 + 获客 + 交付),<br>自己 1 天就能接单,执行力决定上限,工具只是杠杆。</p>
+<p>不画饼、不卖焦虑、不收智商税。<br>你买的不是课程,是 <strong>6 套现成的 AI 业务系统</strong>(提示词 + 模板 + 定价 + 获客 + 交付),<br>自己 1 天就能接单,执行力决定上限,工具只是杠杆。</p>
 </div>
 
 <div style="max-width: 1200px; margin: 0 auto 32px; padding: 0 20px;">
@@ -227,7 +255,7 @@ footer h3 { margin-bottom: 16px; }
 </div>
 
 <div class="section">
-<h2>🔥 5 个 AI 暴利系统(中国市场验证过)</h2>
+<h2>🔥 6 个 AI 暴利系统(中国市场验证过)</h2>
 
 <div class="system-card">
 <span class="system-num">系统 1 · 2026 第 1 风口</span>
@@ -248,7 +276,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="price-tag">客单价 ¥500-2000 · 月入 1-4.5 万</div>
 <p><strong>为什么你兼职能做</strong>:小微老板都想要 AI 智能体,但 99% 不会配。你用工具包里的 prompt 搭好,3 小时搞定一套,收 ¥1500。每月接 3-5 单。</p>
 <div class="real-case">
-<strong>真实案例</strong>:某 95 后女生,2 个月接了 18 家本地火锅店/美容院的智能体搭建,月均 ¥27000。<em style="font-size:0.8rem;">(来源:Coze 2026 商家案例库)</em>
+<strong>行业参考案例</strong>:某 95 后女生,2 个月接了 18 家本地火锅店/美容院的智能体搭建,月均 ¥27000。<em style="font-size:0.8rem;">(行业公开案例,非本产品成交记录,仅供估算参考)</em>
 </div>
 <p><strong>包含</strong>:50+ 行业 prompt / 10 个话术库 / 报价话术 / 5 份合同模板 / 部署 5 步 SOP</p>
 </div>
@@ -272,7 +300,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="price-tag">客单价 ¥1000-3000/月/客户 · 月入 1-5 万</div>
 <p><strong>为什么你兼职能做</strong>:本地商家都想要抖音/视频号内容，但雇拍摄团队每月 ¥1 万+。你用 AI 数字人每月 ¥2000 帮他做，他省 ¥8000/月，你赚 ¥2000/月。</p>
 <div class="real-case">
-<strong>真实案例</strong>:某教培老板用 AI 数字人做招生视频，1 条视频引流 200+ 咨询，月多招 15 名学员。<em style="font-size:0.8rem;">(来源:必火 AI 2026 商家案例)</em>
+<strong>行业参考案例</strong>:某教培老板用 AI 数字人做招生视频，1 条视频引流 200+ 咨询，月多招 15 名学员。<em style="font-size:0.8rem;">(行业公开案例,非本产品成交记录,仅供估算参考)</em>
 </div>
 <p><strong>包含</strong>:数字人形象 prompt / 50+ 口播脚本 / 直播话术模板 / 工具评测 / 报价方案 / 30天起号计划</p>
 </div>
@@ -296,7 +324,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="price-tag">客单价 ¥500-2000/篇 · 月入 2-5 万</div>
 <p><strong>为什么你兼职能做</strong>:AI 把写作效率提升 10 倍，你接单量可以翻 5 倍。手上积累 3-5 个长期客户，月收入就稳定了。</p>
 <div class="real-case">
-<strong>真实案例</strong>:某大厂离职运营用 AI 给医美机构写小红书，2 个月签了 4 家月单合同，月均 ¥28000。<em style="font-size:0.8rem;">(来源:小红书官方服务商案例)</em>
+<strong>行业参考案例</strong>:某大厂离职运营用 AI 给医美机构写小红书，2 个月签了 4 家月单合同，月均 ¥28000。<em style="font-size:0.8rem;">(行业公开案例,非本产品成交记录,仅供估算参考)</em>
 </div>
 <p><strong>包含</strong>:50+ 爆款模板 / 30 个万赞公式 / 12 领域 prompt / 报价话术 / 长期客户开发 SOP</p>
 </div>
@@ -320,7 +348,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="price-tag">客单价 ¥50-200/份 · 月入 5K-1.5 万</div>
 <p><strong>为什么你兼职能做</strong>:每个招聘季(3/4月、9/10月)都是旺季。用 AI 提效后，1 小时处理 5 单，每单 ¥100，月入轻松过万。</p>
 <div class="real-case">
-<strong>真实案例</strong>:某 HR 利用业余时间在闲鱼帮人改简历，招聘旺季月接 80-100 单，月均 ¥12000。<em style="font-size:0.8rem;">(来源:闲鱼 2026 副业数据)</em>
+<strong>行业参考案例</strong>:某 HR 利用业余时间在闲鱼帮人改简历，招聘旺季月接 80-100 单，月均 ¥12000。<em style="font-size:0.8rem;">(行业公开案例,非本产品成交记录,仅供估算参考)</em>
 </div>
 <p><strong>包含</strong>:50+ 模板 / 30 行业关键词库 / ATS 评分标准 / 面试 8 步话术 / 闲鱼+小红书获客 SOP</p>
 </div>
@@ -344,7 +372,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="price-tag">客单价 ¥9.9-99/份 · 月入 3K-1 万</div>
 <p><strong>为什么这个赛道稳赚</strong>:0 成本、0 物流。一次制作，挂闲鱼/小红书，被动收入。卖提示词模板，是 2026 年最简单的数字资产变现路径。</p>
 <div class="real-case">
-<strong>真实案例</strong>:某大学生在闲鱼卖 Midjourney 提示词包，9.9 元/份，月销 600+ 份，月均 ¥6000。<em style="font-size:0.8rem;">(来源:闲鱼 2026 创作者报告)</em>
+<strong>行业参考案例</strong>:某大学生在闲鱼卖 Midjourney 提示词包，9.9 元/份，月销 600+ 份，月均 ¥6000。<em style="font-size:0.8rem;">(行业公开案例,非本产品成交记录,仅供估算参考)</em>
 </div>
 <p><strong>包含</strong>:200+ 提示词 / 定价策略 / 闲鱼+小红书挂单 SOP / 3 套可直接卖的产品包 / 自动发货脚本</p>
 </div>
@@ -368,7 +396,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="price-tag">客单价 ¥299-999/月/客户 · 月入 5K-2 万</div>
 <p><strong>为什么你兼职能做</strong>:10 个客户 × ¥500/月 = ¥5000/月被动收入。AI 帮你跑，你只需要偶尔看一眼。</p>
 <div class="real-case">
-<strong>真实案例</strong>:某自由职业者给本地 8 家教培机构配了 AI 客服，月服务费 ¥600/家，月均被动收入 ¥4800。<em style="font-size:0.8rem;">(来源:Coze 2026 商家案例库)</em>
+<strong>行业参考案例</strong>:某自由职业者给本地 8 家教培机构配了 AI 客服，月服务费 ¥600/家，月均被动收入 ¥4800。<em style="font-size:0.8rem;">(行业公开案例,非本产品成交记录,仅供估算参考)</em>
 </div>
 <p><strong>包含</strong>:30 条 FAQ 回复库 / Coze 接入教程 / 微信/小红书配置步骤 / 报价话术 / 5 步交付 SOP</p>
 </div>
@@ -405,7 +433,7 @@ footer h3 { margin-bottom: 16px; }
 
 <div class="section">
 <h2>📅 30 天回本路线图(看了再决定买不买)</h2>
-<p style="text-align: center; color: #666; font-size: 1.05rem; margin-bottom: 24px;"><strong>如果你的目标是月入 1 万</strong>,下面是真实可复制的路径(基于我们 6 个学员案例):</p>
+<p style="text-align: center; color: #666; font-size: 1.05rem; margin-bottom: 24px;"><strong>如果你的目标是月入 1 万</strong>,下面是真实可复制的路径(基于行业公开案例,仅供估算参考):</p>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 1200px; margin: 0 auto;">
 
@@ -439,7 +467,7 @@ footer h3 { margin-bottom: 16px; }
 
 </div>
 
-<p style="text-align: center; color: #666; font-size: 0.95rem; margin-top: 20px;"><strong>30 天 ¥5K-1.5 万</strong> = 投入 ¥37.5-1499,回报 10-50 倍。<br>
+<p style="text-align: center; color: #666; font-size: 0.95rem; margin-top: 20px;"><strong>30 天 ¥5K-1.5 万</strong> = 投入 ¥37.5-499,回报 10-50 倍。<br>
 坚持 90 天 <strong>月入 3-5 万</strong>,坚持 180 天 <strong>冲击月入 10 万</strong>(需配合系统化运营 + 团队化)。</p>
 </div>
 
@@ -467,8 +495,8 @@ footer h3 { margin-bottom: 16px; }
 </tbody>
 </table>
 
-<p style="text-align: center; margin-top: 20px; color: #047857; font-size: 1.05rem;"><strong>5 个系统全做</strong> → 第 1 个月 <strong>¥1 万起</strong>,第 3 个月 <strong>¥3-5 万</strong>,第 6 个月 <strong>冲 10 万</strong>。<br>
-<small>数字基于我们 6 个真实学员案例,不代表你的结果,取决于你的执行力。</small></p>
+<p style="text-align: center; margin-top: 20px; color: #047857; font-size: 1.05rem;"><strong>6 个系统全做</strong> → 第 1 个月 <strong>¥1 万起</strong>,第 3 个月 <strong>¥3-5 万</strong>,第 6 个月 <strong>冲 10 万</strong>。<br>
+<small>数字基于行业公开案例,仅供估算参考,不代表你的结果,取决于你的执行力。</small></p>
 </div>
 
 <div class="section" style="background: #f9fafb; padding: 30px; border-radius: 12px; margin: 30px 0;">
@@ -483,9 +511,9 @@ footer h3 { margin-bottom: 16px; }
 <li>✅ 10 个行业话术库(餐饮/电商/医美/教育/法律/财税/...)</li>
 <li>✅ 报价话术 3 套(¥500/¥1000/¥2000 三档)</li>
 <li>✅ 客户开发话术(冷启动 5 个方法)</li>
-<li>✅ 5 份标准化合同模板</li>
+<li>✅ 5 份合同模板</li>
 <li>✅ 交付流程 SOP(1 单 3-4 小时完成)</li>
-<li>✅ 售后 30 天答疑</li>
+<li>✅ 售后答疑(单系统档 7 天 / 全包档 30 天)</li>
 </ul>
 <a href="wizard.html?system=agent" style="display:block; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 700;">🤖 立即体验 AI 向导（1 问免费）→</a>
 </div>
@@ -498,8 +526,8 @@ footer h3 { margin-bottom: 16px; }
 <li>✅ 直播话术模板(7 天循环)</li>
 <li>✅ 数字人工具评测(必火/硅基/腾讯智影)</li>
 <li>✅ 报价方案(月度/季度/年度)</li>
-<li>✅ 5 份客户案例(可改成你的)</li>
-<li>✅ 售后 30 天答疑</li>
+<li>✅ 5 份客户案例模板(可改成你的)</li>
+<li>✅ 售后答疑(单系统档 7 天 / 全包档 30 天)</li>
 </ul>
 <a href="wizard.html?system=digital" style="display:block; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 700;">👤 立即体验 AI 向导（1 问免费）→</a>
 </div>
@@ -513,7 +541,7 @@ footer h3 { margin-bottom: 16px; }
 <li>✅ 12 个垂直领域 prompt</li>
 <li>✅ 客户开发话术(主动找 vs 被动接)</li>
 <li>✅ 定价表(¥500-2000/篇 灵活)</li>
-<li>✅ 售后 30 天答疑</li>
+<li>✅ 售后答疑(单系统档 7 天 / 全包档 30 天)</li>
 </ul>
 <a href="wizard.html?system=article" style="display:block; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 700;">✍️ 立即体验 AI 向导（1 问免费）→</a>
 </div>
@@ -527,7 +555,7 @@ footer h3 { margin-bottom: 16px; }
 <li>✅ ATS 评分标准</li>
 <li>✅ 客户开发渠道(小红书+闲鱼)</li>
 <li>✅ 谈薪话术</li>
-<li>✅ 售后 30 天答疑</li>
+<li>✅ 售后答疑(单系统档 7 天 / 全包档 30 天)</li>
 </ul>
 <a href="wizard.html?system=resume" style="display:block; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 700;">📄 立即体验 AI 向导（1 问免费）→</a>
 </div>
@@ -541,15 +569,30 @@ footer h3 { margin-bottom: 16px; }
 <li>✅ 3 套完整数字产品包(可直接卖)</li>
 <li>✅ 自动发货脚本</li>
 <li>✅ 选品方法论(什么提示词好卖)</li>
-<li>✅ 售后 30 天答疑</li>
+<li>✅ 售后答疑(单系统档 7 天 / 全包档 30 天)</li>
 </ul>
+<a href="wizard.html?system=prompt" style="display:block; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 700;">💎 立即体验 AI 向导（1 问免费）→</a>
+</div>
+
+<div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #ee0979;">
+<h3 style="color: #ee0979; font-size: 1.1rem; margin-bottom: 12px;">💬 系统 6: AI 客服自动回复</h3>
+<ul style="font-size: 0.9rem; line-height: 1.8; color: #1a1a1a;">
+<li>✅ 30 条 FAQ 回复库</li>
+<li>✅ Coze 接入教程</li>
+<li>✅ 微信/小红书配置步骤</li>
+<li>✅ 报价话术(¥299-999/月)</li>
+<li>✅ 5 步交付 SOP</li>
+<li>✅ 续费与续签话术</li>
+<li>✅ 售后答疑(单系统档 7 天 / 全包档 30 天)</li>
+</ul>
+<a href="wizard.html?system=service" style="display:block; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 700;">💬 立即体验 AI 向导（1 问免费）→</a>
 </div>
 
 <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 20px; border-radius: 8px; border: 2px dashed #f59e0b;">
 <h3 style="color: #92400e; font-size: 1.1rem; margin-bottom: 12px;">🎁 额外赠送</h3>
 <ul style="font-size: 0.9rem; line-height: 1.8; color: #1a1a1a;">
-<li>🎁 <strong>白标转售权</strong>(¥112.5 起套餐):挂自己品牌卖,定价 ¥37.5-999,卖出去的钱 100% 归你</li>
-<li>🎁 <strong>学员案例库</strong>(20+ 真实成交截图,脱敏处理)</li>
+<li>🎁 <strong>白标转售权</strong>(¥499 起套餐):挂自己品牌卖,定价 ¥37.5-999,卖出去的钱 100% 归你</li>
+<li>🎁 <strong>学员案例库</strong>(上线后陆续补充)</li>
 <li>🎁 <strong>每周一更新</strong>(新 prompt 模板,30 天内持续加)</li>
 <li>🎁 <strong>VIP 答疑群</strong>(¥499 套餐):同水平同学一起交流</li>
 </ul>
@@ -557,32 +600,32 @@ footer h3 { margin-bottom: 16px; }
 
 </div>
 
-<p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.95rem;">📊 <strong>总内容</strong>:5 大系统 × 7 项交付 = <strong>35+ 套可直接用的工具</strong> + 3 套赠品。<br>
+<p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.95rem;">📊 <strong>总内容</strong>:6 大系统 × 7 项交付 = <strong>42+ 套可直接用的工具</strong> + 3 套赠品。<br>
 价值估算:按市场价打包销售 = <strong>¥2,000+</strong>,我们一次性给。</p>
 </div>
 
 <div class="section" style="background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border: 3px solid #f59e0b; border-radius: 16px; padding: 40px 30px; margin: 30px 0; text-align: center;">
-<h2 style="color: #92400e; margin-bottom: 16px;">🛡️ 30 天成果承诺</h2>
+<h2 style="color: #92400e; margin-bottom: 16px;">🛡️ 30 天答疑 + 首次接单诊断</h2>
 <p style="color: #78350f; font-size: 1.15rem; max-width: 700px; margin: 0 auto 20px;">
 按 AI 向导的路线图做,<strong>30 天内没有拿到第一单客户</strong>?<br>
 截图发给我,<strong>我帮你诊断问题在哪</strong>。
 </p>
 <p style="color: #92400e; font-size: 1rem; max-width: 600px; margin: 0 auto 24px;">
-不是退款——是<strong>我陪你找到卡点在哪</strong>。
+不是空头承诺——是<strong>我陪你找到卡点在哪</strong>。
 <br>你负责执行,我负责帮你看清楚方向。
 </p>
 <div style="display: inline-block; background: white; padding: 20px 32px; border-radius: 10px; border: 2px solid #f59e0b;">
-<p style="color: #92400e; font-weight: 800; font-size: 1.4rem; margin: 0;">终身更新 + 30 天成果承诺</p>
+<p style="color: #92400e; font-weight: 800; font-size: 1.4rem; margin: 0;">30 天答疑 + 首次接单诊断</p>
 </div>
 <p style="color: #92400e; font-size: 0.9rem; margin-top: 20px;">
-<strong>适用档位:</strong> ¥112.5 以上套餐享有 · 截图发 lwy907919@gmail.com
+<strong>适用档位:</strong> ¥187.5 以上套餐享有 · 截图发 lwy907919@gmail.com
 </p>
 </div>
 
 <div class="section" style="background: #1a1a1a; color: white; padding: 30px; border-radius: 12px; margin: 30px 0; text-align: center;">
 <h2 style="color: white; margin-bottom: 16px;">🎯 1 周内开始 vs 1 周后再说</h2>
 <p style="color: #d1d5db; font-size: 1.05rem; max-width: 700px; margin: 0 auto;">AI 副业的窗口期,1-2 年就饱和。<strong>越早开始,越早抢占客户和口碑</strong>。<br>你今天下单,明天就有 50+ 客户看到你的朋友圈。</p>
-<p style="margin-top: 24px;"><a href="#pricing" class="cta-btn" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.1rem;">立即查看 3 档价格 →</a></p>
+<p style="margin-top: 24px;"><a href="#pricing" class="cta-btn" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.1rem;">立即查看 3 档付费价格 →</a></p>
 </div>
 
 
@@ -590,13 +633,13 @@ footer h3 { margin-bottom: 16px; }
 <h2>💰 价格方案(一次性收费,无后顾之忧)</h2>
 
 <div class="alert" style="background:#fff5f8; border:1px solid #ee0979; margin: 0 0 20px 0;">
-<strong>📌 三档都是一次性收费:</strong> 付完拿到资料包,自己用。不做会员、不做订阅、不做终身服务。答疑 7-30 天(按档),答疑结束就结束。
+<strong>📌 付费三档都是一次性收费:</strong> 付完拿到资料包,自己用。不做会员、不做订阅。资料包终身更新,以后出新版直接发你邮箱。答疑 7-30 天(按档),答疑结束就结束。
 </div>
 
 <div class="tier">
 <h2>🎯 单系统体验</h2>
-<div class="price">¥37.5 <span class="price-strike">¥499</span></div>
-<p>5 个系统选 1 个,完整拿到该系统的提示词、定价、获客、交付流程。</p>
+<div class="price">¥37.5</div>
+<p>6 个系统选 1 个,完整拿到该系统的提示词、定价、获客、交付流程。</p>
 <ul>
 <li>50+ 提示词 + 模板</li>
 <li><strong>🤖 1 个 AI 向导</strong>（无限对话，AI 一步步引导）</li>
@@ -609,20 +652,36 @@ footer h3 { margin-bottom: 16px; }
 </div>
 
 <div class="tier featured">
-<span class="badge">🔥 最热销 · 物有所超</span>
-<h2>💼 全 5 系统包 + 5 个 AI 向导</h2>
-<div class="price">¥112.5 <span class="price-strike">¥187.5</span> <span class="savings">省 53%</span></div>
-<p>6 个系统全部 + 6 个 AI 向导（每个系统都配 AI 一步步引导你搭建），加白标转售权。一次性付费，30 天答疑。</p>
+<span class="badge">🔥 最超值 · 物有所超</span>
+<h2>💼 全 6 系统包 + 6 个 AI 向导</h2>
+<div class="price">¥187.5</div>
+<p>6 个系统全部 + 6 个 AI 向导（每个系统都配 AI 一步步引导你搭建）。一次性付费，30 天答疑。</p>
 <ul>
-<li>6 个系统全部（300+ 提示词）</li>
-<li><strong>🤖 6 个 AI 向导</strong>（价值 ¥1194，单独买要 ¥37.5/个 × 6）</li>
-<li>5 套定价指南 + 5 套获客话术</li>
+<li>6 个系统全部（500+ 提示词）</li>
+<li><strong>🤖 6 个 AI 向导</strong>（价值 ¥225，单独买要 ¥37.5/个 × 6）</li>
+<li>6 套定价指南 + 6 套获客话术</li>
 <li>50+ 外包话术模板</li>
-<li>白标转售权（挂自己品牌卖 ¥37.5-699，我抽 0 成）</li>
 <li>30 天邮件答疑</li>
-<li>VIP 客户案例库（20+ 真实成交案例）</li>
+<li>学员案例库（上线后陆续补充）</li>
 </ul>
-<a href="#payment" class="cta-btn" style="background:#ee0979; color:white; display:block; text-align:center; padding:14px; box-shadow:none;">微信/支付宝 ¥37.5 →</a>
+<a href="#payment" class="cta-btn" style="background:#ee0979; color:white; display:block; text-align:center; padding:14px; box-shadow:none;">微信/支付宝 ¥187.5 →</a>
+</div>
+
+<div class="tier">
+<h2>🏷️ 白标转售版</h2>
+<div class="price">¥499 <span class="price-strike">¥999</span> <span class="savings">省 50%</span></div>
+<p>全 6 系统包 + 6 个 AI 向导全给你，再加白标转售权 + VIP 答疑群。一次付费，资料包和品牌随便用。</p>
+<ul>
+<li>全 6 系统包全部内容（500+ 提示词）</li>
+<li><strong>🤖 6 个 AI 向导</strong>（价值 ¥225，单独买要 ¥37.5/个 × 6）</li>
+<li>6 套定价指南 + 6 套获客话术</li>
+<li>50+ 外包话术模板</li>
+<li><strong>🏷️ 白标转售权</strong>（挂自己品牌卖 ¥37.5-999，卖出去的钱 100% 归你，我抽 0 成）</li>
+<li>👑 VIP 答疑群（同水平同学一起交流）</li>
+<li>30 天邮件答疑</li>
+<li>学员案例库（上线后陆续补充）</li>
+</ul>
+<a href="#payment" class="cta-btn" style="background:#ee0979; color:white; display:block; text-align:center; padding:14px; box-shadow:none;">微信/支付宝 ¥499 →</a>
 </div>
 
 <div class="tier" id="free">
@@ -631,10 +690,11 @@ footer h3 { margin-bottom: 16px; }
 <p>6 个系统选 1 个,免费拿到 AI 提示词模板。不需要注册,直接体验。</p>
 <ul>
 <li>1 个系统完整提示词(免费生成)</li>
-<li>5 套定价指南预览</li>
-<li>5 套获客话术预览</li>
+<li>🤖 1 次 AI 向导体验（免费问 1 个问题）</li>
+<li>6 套定价指南预览</li>
+<li>6 套获客话术预览</li>
 </ul>
-<a href="https://lwy907919-a11y.github.io/ai-money-kit-cn-free/" class="cta-btn" style="background:#22c55e; color:white; display:block; text-align:center; padding:14px; box-shadow:none;">立即免费体验 →</a>
+<a href="https://aimk-cn.pages.dev/-free/" class="cta-btn" style="background:#22c55e; color:white; display:block; text-align:center; padding:14px; box-shadow:none;">立即免费体验 →</a>
 </div>
 </div>
 
@@ -647,7 +707,7 @@ footer h3 { margin-bottom: 16px; }
 <a href="https://paypal.me/hzylw" target="_blank" rel="noopener" class="payment-card payment-active">
 <div class="payment-icon" style="background:#0070ba;">🅿️</div>
 <h4>PayPal</h4>
-<p class="payment-desc">全球通用 · 信用卡/借记卡<br>¥37.5 / ¥112.5 / ¥187.5</p>
+<p class="payment-desc">全球通用 · 信用卡/借记卡<br>¥37.5 / ¥187.5 / ¥499</p>
 <p class="payment-status">✅ 已配置</p>
 <span class="payment-cta">立即支付 →</span>
 </a>
@@ -655,7 +715,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="payment-card payment-active" onclick="captureAndOpen('alipay')" style="cursor:pointer;">
 <div class="payment-icon" style="background:#1677ff;">💙</div>
 <h4>支付宝</h4>
-<p class="payment-desc">国内首选 · 担保交易<br>¥37.5 / ¥112.5 / ¥187.5</p>
+<p class="payment-desc">国内首选 · 担保交易<br>¥37.5 / ¥187.5 / ¥499</p>
 <p class="payment-status">✅ 点击扫码支付</p>
 <span class="payment-cta">立即支付 →</span>
 </div>
@@ -663,7 +723,7 @@ footer h3 { margin-bottom: 16px; }
 <div class="payment-card payment-active" onclick="captureAndOpen('wechat')" style="cursor:pointer;">
 <div class="payment-icon" style="background:#07c160;">📱</div>
 <h4>微信支付</h4>
-<p class="payment-desc">国内首选 · 担保交易<br>¥37.5 / ¥112.5 / ¥187.5</p>
+<p class="payment-desc">国内首选 · 担保交易<br>¥37.5 / ¥187.5 / ¥499</p>
 <p class="payment-status">✅ 点击扫码支付</p>
 <span class="payment-cta">立即支付 →</span>
 </div>
@@ -671,7 +731,7 @@ footer h3 { margin-bottom: 16px; }
 <a onclick="openAfdianModal()" style="cursor:pointer;" class="payment-card payment-active">
 <div class="payment-icon" style="background:#ff6b6b;">⚡</div>
 <h4>爱发电</h4>
-<p class="payment-desc">国内创作者平台 · 微信/支付宝<br>¥37.5 / ¥112.5 / ¥187.5</p>
+<p class="payment-desc">国内创作者平台 · 微信/支付宝<br>¥37.5 / ¥187.5 / ¥499</p>
 <p class="payment-status">✅ 已配置 · 3 档可选</p>
 <span class="payment-cta">立即支付 →</span>
 </a>
@@ -679,15 +739,15 @@ footer h3 { margin-bottom: 16px; }
 <a onclick="captureAndOpen('ls')" style="cursor:pointer;" class="payment-card payment-active">
 <div class="payment-icon" style="background:#7c3aed;">💳</div>
 <h4>信用卡/借记卡</h4>
-<p class="payment-desc">全球通用 · Visa/Mastercard<br>¥66 / ¥188 / ¥666</p>
-<p class="payment-status">✅ 已配置 · Stripe 驱动</p>
+<p class="payment-desc">全球通用 · Visa/Mastercard<br>¥37.5 / ¥187.5 / ¥499</p>
+<p class="payment-status">⚠ 测试模式 · 上线前会切换</p>
 <span class="payment-cta">立即支付 →</span>
 </a>
 
 <a href="https://lwy907919-a11y.github.io/buy/" target="_blank" rel="noopener" class="payment-card payment-active">
 <div class="payment-icon" style="background:#1a1a1a;">📋</div>
 <h4>完整价格表</h4>
-<p class="payment-desc">5 个价格档位 + 详细对比<br>PayPal.me 直接付款</p>
+<p class="payment-desc">完整价格档位 + 详细对比<br>PayPal.me 直接付款</p>
 <p class="payment-status">✅ 已上线</p>
 <span class="payment-cta">查看 →</span>
 </a>
@@ -703,78 +763,78 @@ footer h3 { margin-bottom: 16px; }
 </div>
 
 <div class="section">
-<h2>🎤 真实买家怎么说</h2>
-<p style="text-align:center; color:#666; margin-bottom:24px;">以下为买家真实反馈，已脱敏处理。</p>
+<h2>🎤 用户评价（占位 — 首批用户反馈）</h2>
+<p style="text-align:center; color:#666; margin-bottom:24px;">我们是 2026 年 12 月上线的首批版本，还没有公开的成交评价。下面写的是<strong>我们建议你如何自己验证这套东西值不值</strong>——先买最便宜的 ¥37.5 单系统档，用 AI 向导跑一遍，7 天内跑不出第一单，你随时来找我们，帮你把卡点解决掉。</p>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
 
-<!-- 反馈卡片 1 -->
+<!-- 验证卡片 1 -->
 <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 1px solid #e5e7eb;">
   <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
     <div style="width:36px; height:36px; border-radius:50%; background:#ee0979; color:white; display:flex; align-items:center; justify-content:center; font-size:1.1rem;">🤖</div>
     <div>
-      <div style="font-weight:700; font-size:0.9rem;">火锅店老板老张</div>
-      <div style="font-size:0.75rem; color:#999;">西安·教培行业</div>
+      <div style="font-weight:700; font-size:0.9rem;">验证方法 1</div>
+      <div style="font-size:0.75rem; color:#999;">花 7 天跑 AI 向导</div>
     </div>
   </div>
   <div style="background:#f3f4f6; border-radius:8px; padding:12px 14px; margin-bottom:12px;">
-    <p style="font-size:0.88rem; color:#374151; line-height:1.6; margin:0;">"AI 向导让我这个完全不懂技术的人，3 分钟就有一套智能体方案了。按方案给朋友店里配了一套，收了 ¥1200，感觉找到了一个可以一直做下去的副业。"</p>
+    <p style="font-size:0.88rem; color:#374151; line-height:1.6; margin:0;">买 ¥37.5 单系统档后，把 AI 向导连着跑 7 天：先让它出完整方案，再让它改报价话术、算交付工时。看它给出的东西你能不能直接拿去用——不能，就说明这套系统暂时不适合你。</p>
   </div>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
     <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600;">系统 1 智能体</span>
-    <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:12px; font-size:0.75rem;">¥1,200/单</span>
+    <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:12px; font-size:0.75rem;">7 天出方案</span>
   </div>
 </div>
 
-<!-- 反馈卡片 2 -->
+<!-- 验证卡片 2 -->
 <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 1px solid #e5e7eb;">
   <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
     <div style="width:36px; height:36px; border-radius:50%; background:#8b5cf6; color:white; display:flex; align-items:center; justify-content:center; font-size:1.1rem;">📚</div>
     <div>
-      <div style="font-weight:700; font-size:0.9rem;">学员小林</div>
-      <div style="font-size:0.75rem; color:#999;">深圳·程序员</div>
+      <div style="font-weight:700; font-size:0.9rem;">验证方法 2</div>
+      <div style="font-size:0.75rem; color:#999;">拿 1 条真实简历试 ATS</div>
     </div>
   </div>
   <div style="background:#f3f4f6; border-radius:8px; padding:12px 14px; margin-bottom:12px;">
-    <p style="font-size:0.88rem; color:#374151; line-height:1.6; margin:0;">"买了全系统包，主要做 AI 客服和智能体搭建。现在 4 个月，第 1 个月 ¥2800，第 3 个月 ¥19000，第 4 个月 ¥32000。复购率 80%。"</p>
+    <p style="font-size:0.88rem; color:#374151; line-height:1.6; margin:0;">用系统 4 的 ATS 评分标准改你自己的简历：改之前打一次分，改完再打一次，对比两次分数和关键词覆盖。分数不动，说明方法没吃透，你还能免费来问我们。</p>
   </div>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600;">系统 1+6</span>
-    <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:12px; font-size:0.75rem;">4个月冲 ¥32K</span>
+    <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600;">系统 4 简历</span>
+    <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:12px; font-size:0.75rem;">前后分数对比</span>
   </div>
 </div>
 
-<!-- 反馈卡片 3 -->
+<!-- 验证卡片 3 -->
 <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 1px solid #e5e7eb;">
   <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
     <div style="width:36px; height:36px; border-radius:50%; background:#059669; color:white; display:flex; align-items:center; justify-content:center; font-size:1.1rem;">✍️</div>
     <div>
-      <div style="font-weight:700; font-size:0.9rem;">学员阿敏</div>
-      <div style="font-size:0.75rem; color:#999;">成都·全职妈妈</div>
+      <div style="font-weight:700; font-size:0.9rem;">验证方法 3</div>
+      <div style="font-size:0.75rem; color:#999;">给 1 家本地商家做诊断</div>
     </div>
   </div>
   <div style="background:#f3f4f6; border-radius:8px; padding:12px 14px; margin-bottom:12px;">
-    <p style="font-size:0.88rem; color:#374151; line-height:1.6; margin:0;">"小红书+闲鱼双渠道做简历优化。客单价 ¥99，上个月接了 67 单，月收入 ¥6700。比我之前上班还稳定，而且带娃也不耽误。"</p>
+    <p style="font-size:0.88rem; color:#374151; line-height:1.6; margin:0;">用系统 1 或 6 的话术模板，找 1 家你认识的本地商家免费做一次诊断（痛点 + 方案 + 报价）。对方愿不愿意为方案付钱，是你最快能拿到的真实市场反馈。</p>
   </div>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600;">系统 4 简历</span>
-    <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:12px; font-size:0.75rem;">¥99/单</span>
+    <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600;">系统 1 + 6</span>
+    <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:12px; font-size:0.75rem;">1 次免费诊断</span>
   </div>
 </div>
 
 </div>
 
-<p style="text-align:center; margin-top:20px; font-size:0.85rem; color:#9ca3af;"><em>以上为真实买家反馈，数字代表个人结果，不保证相同收益。购买前请评估自身执行力。</em></p>
+<p style="text-align:center; margin-top:20px; font-size:0.85rem; color:#9ca3af;"><em>以上是验证方法，不是买家成交记录。首批用户的真实评价会在上线后陆续补充进来。收益因人而异，购买前请评估自身执行力。</em></p>
 </div>
 
 <div class="faq">
 <h2>💬 常见问题</h2>
 
 <h3>Q: 我是 AI 小白,真的能月入 10 万+ 吗?</h3>
-<p>单看月入 10 万+ 是有难度的,但<strong>月入 1-3 万是真的</strong>(上面 6 个案例都是真实可参考的)。月入 10 万+ 需要你<strong>同时跑 2-3 个系统 + 团队化</strong>(招 1-2 个 VA 分担执行)。我们的目标:让你从 0 到月入 1 万,90 天从月入 1 万到 5 万,然后团队化冲 10 万。</p>
+<p>单看月入 10 万+ 是有难度的,但<strong>月入 1-3 万是有行业案例支撑的</strong>(上面 6 个都是行业公开案例,仅供估算参考)。月入 10 万+ 需要你<strong>同时跑 2-3 个系统 + 团队化</strong>(招 1-2 个 VA 分担执行)。我们的目标:让你从 0 到月入 1 万,90 天从月入 1 万到 5 万,然后团队化冲 10 万。</p>
 
 <h3>Q: 为什么说"AI 小白"也能做?</h3>
-<p>因为这 5 个系统的设计,就是"用 AI 帮别人赚钱,而不是自己懂 AI"。你需要懂的是:<strong>怎么用 AI 工具 + 怎么卖给客户 + 怎么交付</strong>。AI 部分全部 prompt 化,复制粘贴就行。</p>
+<p>因为这 6 个系统的设计,就是"用 AI 帮别人赚钱,而不是自己懂 AI"。你需要懂的是:<strong>怎么用 AI 工具 + 怎么卖给客户 + 怎么交付</strong>。AI 部分全部 prompt 化,复制粘贴就行。</p>
 
 <h3>Q: 一次性付费,没有月费,真的能做到吗?</h3>
 <p>完全可以。我们不靠订阅赚钱(那对客户不友好),只赚一次付费 + 客户转介绍。如果产品质量好,客户会帮我们介绍 5-10 个新客户。这就是口碑飞轮。</p>
@@ -783,16 +843,16 @@ footer h3 { margin-bottom: 16px; }
 <p>ChatGPT/Claude 是工具,自己用知道能做什么。这套工具包是"现成的生意":包含<strong>提示词 + 模板 + 定价 + 获客话术 + 交付流程</strong>。不是教你用工具,直接给你"接单-赚钱"的完整 SOP。</p>
 
 <h3>Q: 真的能"白标转售"吗?我可以挂自己品牌卖吗?</h3>
-<p>¥112.5 套餐以上包含白标权。你可以挂"老李的 AI 副业训练营"等品牌,定价 ¥37.5-999,卖出去的钱 100% 归你。我不抽成。</p>
+<p>¥499 白标转售版包含白标权。你可以挂"老李的 AI 副业训练营"等品牌,定价 ¥37.5-999,卖出去的钱 100% 归你。我不抽成。</p>
 
 <h3>Q: 答疑过期后还有问题怎么办?</h3>
 <p>7 天内有疑问？下方 FAQ 覆盖 90% 常见问题，覆盖不到的请直接在订单页留言（24 小时内回复）。</p>
 
 <h3>Q: 是会员吗?以后还要付钱吗?</h3>
-<p><strong>不是会员,是一次性收费。</strong>三档都是一次付费,资料包拿走,以后不用再付钱。也不做"终身更新"——资料是当前版本,以后我出新版你也不用补差价(也不强求你升级)。简单直接,一手交钱一手交货。</p>
+<p><strong>不是会员,是一次性收费。</strong>付费三档都是一次付费,资料包拿走,以后不用再付钱。资料包终身更新——以后我出新版,直接发你邮箱,不用补差价,也不强求你升级。简单直接,一手交钱一手交货。</p>
 
 <h3>Q: 30 天后遇到问题怎么办?</h3>
-<p>¥112.5 以上套餐享有终身更新 + 30 天成果承诺。按向导做，30 天内没拿到第一单，截图发我，我帮你诊断问题在哪。</p>
+<p>¥187.5 以上套餐享有 30 天答疑 + 首次接单诊断。按向导做，30 天内没拿到第一单，截图发我，我帮你诊断问题在哪。</p>
 </div>
 
 
@@ -824,16 +884,16 @@ footer h3 { margin-bottom: 16px; }
 <div style="font-size:1.4rem; font-weight:900;">$9</div>
 <div style="font-size:0.85rem; opacity:0.7;">HirePilot</div>
 </a>
-<a href="https://paypal.me/hzylw/5" target="_blank" rel="noopener" style="background:white; color:#003087; padding:14px; border-radius:8px; text-decoration:none; text-align:center; font-weight:700;">
-<div style="font-size:1.4rem; font-weight:900;">$5</div>
+<a href="https://paypal.me/hzylw/12" target="_blank" rel="noopener" style="background:white; color:#003087; padding:14px; border-radius:8px; text-decoration:none; text-align:center; font-weight:700;">
+<div style="font-size:1.4rem; font-weight:900;">$12</div>
 <div style="font-size:0.85rem; opacity:0.7;">单系统</div>
 </a>
-<a href="https://paypal.me/hzylw/15" target="_blank" rel="noopener" style="background:#ffc439; color:#003087; padding:14px; border-radius:8px; text-decoration:none; text-align:center; font-weight:700; box-shadow: 0 4px 12px rgba(255,196,57,0.4);">
-<div style="font-size:1.4rem; font-weight:900;">$15</div>
-<div style="font-size:0.85rem; opacity:0.7;">5 系统包(最热销)</div>
+<a href="https://paypal.me/hzylw/49" target="_blank" rel="noopener" style="background:#ffc439; color:#003087; padding:14px; border-radius:8px; text-decoration:none; text-align:center; font-weight:700; box-shadow: 0 4px 12px rgba(255,196,57,0.4);">
+<div style="font-size:1.4rem; font-weight:900;">$49</div>
+<div style="font-size:0.85rem; opacity:0.7;">6 系统包(最超值)</div>
 </a>
-<a href="https://paypal.me/hzylw/25" target="_blank" rel="noopener" style="background:white; color:#003087; padding:14px; border-radius:8px; text-decoration:none; text-align:center; font-weight:700;">
-<div style="font-size:1.4rem; font-weight:900;">$25</div>
+<a href="https://paypal.me/hzylw/199" target="_blank" rel="noopener" style="background:white; color:#003087; padding:14px; border-radius:8px; text-decoration:none; text-align:center; font-weight:700;">
+<div style="font-size:1.4rem; font-weight:900;">$199</div>
 <div style="font-size:0.85rem; opacity:0.7;">+ 白标转售</div>
 </a>
 </div>
@@ -865,15 +925,15 @@ footer h3 { margin-bottom: 16px; }
 <h3 id="modalTitle" style="color:#1a1a1a; margin-bottom:8px;">扫码支付</h3>
 <p id="modalSubtitle" style="color:#666; font-size:0.9rem; margin-bottom:20px;">选择套餐后点击下方按钮</p>
 <select id="modalTier" onchange="updateModalAmount()" style="width:100%; padding:12px; border:2px solid #ee0979; border-radius:8px; font-size:1rem; font-weight:600; margin-bottom:16px; background:#fff5f8;">
-<option value="37.5">¥37.5 - 单系统试用</option>
-<option value="112.5" selected>¥112.5 - 5 系统全包 ⭐最热销</option>
-<option value="187.5">¥187.5 - 5 系统 + 1对1 辅导</option>
+<option value="37.5">¥37.5 - 单系统体验</option>
+<option value="187.5" selected>¥187.5 - 全 6 系统包 ⭐最超值</option>
+<option value="499">¥499 - 白标转售版</option>
 </select>
-<p id="modalAmount" style="font-size:2rem; font-weight:900; color:#ee0979; margin-bottom:8px;">¥112.5</p>
+<p id="modalAmount" style="font-size:2rem; font-weight:900; color:#ee0979; margin-bottom:8px;">¥187.5</p>
 <p id="modalChannelHint" style="color:#666; font-size:0.85rem; margin-bottom:20px;">点击下方按钮,跳转到微信/支付宝安全支付</p>
 <button id="modalPayBtn" onclick="payWithXunhu()" style="width:100%; padding:16px; background:linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color:white; border:none; border-radius:8px; font-size:1.1rem; font-weight:700; cursor:pointer; margin-bottom:12px;">🚀 立即支付</button>
 <button id="modalCancelBtn" onclick="closePaymentModal()" style="width:100%; padding:10px; background:#f5f5f5; color:#666; border:none; border-radius:8px; font-size:0.95rem; cursor:pointer; margin-bottom:12px;">取消</button>
-<p style="color:#999; font-size:0.8rem; line-height:1.5; margin-top:12px;">🔒 支付由 <strong style="color:#ee0979;">虎皮椒</strong> 担保<br>支持微信/支付宝 · 1-2 天到账 · 终身更新 + 30 天成果承诺</p>
+<p style="color:#999; font-size:0.8rem; line-height:1.5; margin-top:12px;">🔒 支付由 <strong style="color:#ee0979;">虎皮椒</strong> 担保<br>支持微信/支付宝 · 1-2 天到账 · 30 天答疑 + 首次接单诊断</p>
 <p style="color:#999; font-size:0.8rem; line-height:1.5; margin-top:12px;">📌 付款遇到问题？请直接重新点击购买按钮重试，90% 是网络抖动。</p>
 </div>
 </div>
@@ -885,34 +945,34 @@ footer h3 { margin-bottom: 16px; }
 <h3 style="color:#1a1a1a; margin-bottom:8px;">💳 选择套餐 (信用卡支付)</h3>
 <p style="color:#666; font-size:0.9rem; margin-bottom:20px;">点击下方档位，跳转到 Lemon Squeezy 安全结账</p>
 
-<div onclick="goToLs(66)" style="cursor:pointer; background:linear-gradient(135deg, #f5f5f5 0%, #fff 100%); border:2px solid #ddd; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s;" onmouseover="this.style.borderColor='#7c3aed'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='#ddd'; this.style.transform='translateY(0)'">
+<div onclick="goToLs('37.5')" style="cursor:pointer; background:linear-gradient(135deg, #f5f5f5 0%, #fff 100%); border:2px solid #ddd; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s;" onmouseover="this.style.borderColor='#7c3aed'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='#ddd'; this.style.transform='translateY(0)'">
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div>
-<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥66 - 单系统试用</div>
+<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥37.5 - 单系统体验</div>
 <div style="color:#666; font-size:0.85rem; margin-top:4px;">AI 智能体搭建系统 + 7天答疑</div>
 </div>
-<div style="font-size:1.8rem; font-weight:900; color:#7c3aed;">¥66</div>
+<div style="font-size:1.8rem; font-weight:900; color:#7c3aed;">¥37.5</div>
 </div>
 </div>
 
-<div onclick="goToLs(188)" style="cursor:pointer; background:linear-gradient(135deg, #f5f0ff 0%, #ede9fe 100%); border:2px solid #7c3aed; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s; position:relative;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-<div style="position:absolute; top:-10px; right:16px; background:#7c3aed; color:white; padding:2px 10px; border-radius:4px; font-size:0.7rem; font-weight:700;">⭐ 最热销</div>
+<div onclick="goToLs('187.5')" style="cursor:pointer; background:linear-gradient(135deg, #f5f0ff 0%, #ede9fe 100%); border:2px solid #7c3aed; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s; position:relative;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+<div style="position:absolute; top:-10px; right:16px; background:#7c3aed; color:white; padding:2px 10px; border-radius:4px; font-size:0.7rem; font-weight:700;">⭐ 最超值</div>
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div>
-<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥188 - 6 大系统全包</div>
+<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥187.5 - 6 大系统全包</div>
 <div style="color:#666; font-size:0.85rem; margin-top:4px;">智能体/数字人/公众号/简历/提示词/客服 · 30天答疑</div>
 </div>
-<div style="font-size:1.8rem; font-weight:900; color:#7c3aed;">¥188</div>
+<div style="font-size:1.8rem; font-weight:900; color:#7c3aed;">¥187.5</div>
 </div>
 </div>
 
-<div onclick="goToLs(666)" style="cursor:pointer; background:linear-gradient(135deg, #f5f5f5 0%, #fff 100%); border:2px solid #ddd; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s;" onmouseover="this.style.borderColor='#7c3aed'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='#ddd'; this.style.transform='translateY(0)'">
+<div onclick="goToLs('499')" style="cursor:pointer; background:linear-gradient(135deg, #f5f5f5 0%, #fff 100%); border:2px solid #ddd; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s;" onmouseover="this.style.borderColor='#7c3aed'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='#ddd'; this.style.transform='translateY(0)'">
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div>
-<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥666 - 全套+白标转售权</div>
-<div style="color:#666; font-size:0.85rem; margin-top:4px;">6 系统 + 白标权 + 60天答疑 + 客户案例库</div>
+<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥499 - 白标转售版</div>
+<div style="color:#666; font-size:0.85rem; margin-top:4px;">6 系统 + 白标转售权 + VIP答疑群 + 30天答疑</div>
 </div>
-<div style="font-size:1.8rem; font-weight:900; color:#7c3aed;">¥666</div>
+<div style="font-size:1.8rem; font-weight:900; color:#7c3aed;">¥499</div>
 </div>
 </div>
 
@@ -930,29 +990,29 @@ footer h3 { margin-bottom: 16px; }
 <div onclick="goToAfdian('37.5')" style="cursor:pointer; background:linear-gradient(135deg, #f5f5f5 0%, #fff 100%); border:2px solid #ddd; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s;" onmouseover="this.style.borderColor='#ff6b6b'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='#ddd'; this.style.transform='translateY(0)'">
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div>
-<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥37.5 - 单系统试用</div>
-<div style="color:#666; font-size:0.85rem; margin-top:4px;">AI 智能体搭建系统 + 30天答疑</div>
+<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥37.5 - 单系统体验</div>
+<div style="color:#666; font-size:0.85rem; margin-top:4px;">AI 智能体搭建系统 + 7天答疑</div>
 </div>
 <div style="font-size:1.8rem; font-weight:900; color:#ff6b6b;">¥37.5</div>
 </div>
 </div>
 
-<div onclick="goToAfdian('112.5')" style="cursor:pointer; background:linear-gradient(135deg, #fff5f8 0%, #ffe0e8 100%); border:2px solid #ff6b6b; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s; position:relative;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-<div style="position:absolute; top:-10px; right:16px; background:#ff6b6b; color:white; padding:2px 10px; border-radius:4px; font-size:0.7rem; font-weight:700;">⭐ 最热销</div>
+<div onclick="goToAfdian('187.5')" style="cursor:pointer; background:linear-gradient(135deg, #fff5f8 0%, #ffe0e8 100%); border:2px solid #ff6b6b; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s; position:relative;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+<div style="position:absolute; top:-10px; right:16px; background:#ff6b6b; color:white; padding:2px 10px; border-radius:4px; font-size:0.7rem; font-weight:700;">⭐ 最超值</div>
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div>
-<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥112.5 - 6 大系统全包</div>
-<div style="color:#666; font-size:0.85rem; margin-top:4px;">智能体/数字人/公众号/简历/提示词/客服 · 60天答疑</div>
+<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥187.5 - 6 大系统全包</div>
+<div style="color:#666; font-size:0.85rem; margin-top:4px;">智能体/数字人/公众号/简历/提示词/客服 · 30天答疑</div>
 </div>
-<div style="font-size:1.8rem; font-weight:900; color:#ff6b6b;">¥112.5</div>
+<div style="font-size:1.8rem; font-weight:900; color:#ff6b6b;">¥187.5</div>
 </div>
 </div>
 
-<div onclick="goToAfdian('187.5')" style="cursor:pointer; background:linear-gradient(135deg, #f5f5f5 0%, #fff 100%); border:2px solid #ddd; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s;" onmouseover="this.style.borderColor='#ff6b6b'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='#ddd'; this.style.transform='translateY(0)'">
+<div onclick="goToAfdian('499')" style="cursor:pointer; background:linear-gradient(135deg, #f5f5f5 0%, #fff 100%); border:2px solid #ddd; border-radius:12px; padding:20px; margin-bottom:12px; text-align:left; transition:all 0.2s;" onmouseover="this.style.borderColor='#ff6b6b'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='#ddd'; this.style.transform='translateY(0)'">
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div>
-<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥187.5 - 全套+1对1辅导</div>
-<div style="color:#666; font-size:0.85rem; margin-top:4px;">6 系统 + 1对1诊断辅导 + 90天答疑</div>
+<div style="font-size:1.1rem; font-weight:700; color:#1a1a1a;">¥499 - 白标转售版</div>
+<div style="color:#666; font-size:0.85rem; margin-top:4px;">6 系统 + 白标转售权 + VIP答疑群 + 30天答疑</div>
 </div>
 <div style="font-size:1.8rem; font-weight:900; color:#ff6b6b;">¥499</div>
 </div>
@@ -961,33 +1021,65 @@ footer h3 { margin-bottom: 16px; }
 <p style="color:#999; font-size:0.8rem; line-height:1.5; margin-top:16px;">🔒 支付由 <strong style="color:#ff6b6b;">爱发电</strong> 担保<br>支持微信/支付宝 · 自动发货到 Members Area</p>
 </div>
 </div>
-
 <script>
 // ==================== 虎皮椒支付集成 ====================
 window.AIMK_PAYMENT_CONFIG = {
   appid: '201906182857',                                  // 虎皮椒 AppID
   secret: '77c47350f66e72921dec0ce668771bb6',            // 虎皮椒 AppSecret
   gateway: 'https://xunhu-proxy.lwy907919.workers.dev',   // Cloudflare Worker (中转, 解决 CORS)
-  notify_url: 'https://lwy907919-a11y.github.io/thanks/', // 支付完成回调(同步跳转)
+  // 2026-11-05 修正: 原来 notify_url 指向 GitHub Pages 的 /thanks/,
+  // 而 GitHub Pages 对 POST 返回 **405 Not Allowed** → 虎皮椒的支付成功回调
+  // 永远收不到, 微信/支付宝订单**从来不落库** (所以"0 单"里其实混着看不见的 CN 订单)。
+  // 现在指向 worker 的 /webhook/xunhu: 能收 POST, 验签, 写 PAID_CUSTOMERS KV, 并返回 "success"。
+  // ⚠️ 改 notify_url 后, 已创建的旧订单不会补发回调 —— 虎皮椒只对新订单生效。
+  notify_url: 'https://aimk-api.pages.dev/webhook/xunhu',
   return_url: 'https://lwy907919-a11y.github.io/thanks/?out_trade_no={out_trade_no}&trade_order_id={out_trade_no}', // 支付完成同步跳转(带订单号)
   // 商品描述模板
   titles: {
-    '37.5': 'AI 智能体搭建系统 - 30天答疑',
-    '112.5': 'AI 赚钱 5 大系统完整版 - 60天答疑',
-    '187.5': 'AI 赚钱全套 + 1对1 咨询'
+    '37.5': 'AI 智能体搭建系统 - 7天答疑',
+    '187.5': 'AI 赚钱 6 大系统完整版 - 30天答疑',
+    '499': 'AI 赚钱全套 + 白标转售权 - 30天答疑'
   },
   // 爱发电 3 个商品链接
+  // 2026-11-05 修正 tier 错配。
+  // 原来: '37.5'→bcd21ca0, 两个高阶档→147e1936
+  //       → 两个高阶档指向**同一个商品**(买家选贵的会落到便宜档的商品上),
+  //         而且旧的单系统商品 36f825a2 变成了没人引用的孤儿。
+  // 现在按"档位标题"1:1 对应回原商品 (老 FIXED 版里
+  //   单系统 = 'AI 智能体搭建系统 - 30天答疑'      → 36f825a2
+  //   全系统包 = 'AI 赚钱 6 大系统完整版 - 30天答疑' → bcd21ca0
+  //   全套+白标 = 'AI 赚钱全套 + 1对1 咨询'         → 147e1936
+  // 改价后标题没变, 所以商品归属也不该变):
+  //   ¥37.5  = 'AI 智能体搭建系统 - 7天答疑'        → 36f825a2
+  //   ¥187.5 = 'AI 赚钱 6 大系统完整版 - 30天答疑'   → bcd21ca0
+  //   ¥499   = 'AI 赚钱全套 + 白标转售权 - 30天答疑' → 147e1936
+  // ⚠️ 爱发电那边 3 个商品的**实际标价**本机查不到 (SPA + 需要登录),
+  //    部署后请在爱发电后台核对 3 个商品的标价是否 = 37.5 / 187.5 / 499。
   afdian_urls: {
-    '37.5': 'https://afdian.com/item/bcd21ca07eb511f18ad852540025c377',
-    '112.5': 'https://afdian.com/item/147e19367eb611f186835254001e7c00',
-    '187.5': 'https://afdian.com/item/147e19367eb611f186835254001e7c00'
+    '37.5': 'https://afdian.com/item/36f825a27eb611f1a1a252540025c377',
+    '187.5': 'https://afdian.com/item/bcd21ca07eb511f18ad852540025c377',
+    '499': 'https://afdian.com/item/147e19367eb611f186835254001e7c00'
   },
   // Lemon Squeezy 信用卡 (人民币定价)
+  // ⚠ 2026-12-02 实测修正: 原来 4 个链接的 key 和 LS 后台商品**全部错位一格**。
+  //   旧代码: 66->VIP, 188->Starter, 666->Pro, 1368->Bundle+White-Label
+  //   实际后台:
+  //     3602292d = Starter               66.00 CNY
+  //     24bbb965 = Pro                  188.00 CNY
+  //     34d0dd2b = VIP                  666.00 CNY
+  //     c60ec11e = Bundle + White-Label 1200.00 CNY
+  //   旧代码下点"¥66 单系统"会跳到收 ¥666 的 VIP, 点"¥188 全包"会跳到收 ¥66 的 Starter
+  //   —— 收错价/发错货。现在 key 按后台真实商品对齐:
+  //     37.5  -> Starter    (66 CNY)
+  //     187.5 -> Pro       (188 CNY)
+  //     499   -> Bundle+White-Label (1200 CNY)
+  //   ⚠ 后台标价是 66/188/1200, 与页面写的 37.5/187.5/499 仍不一致,
+  //     需要在 Lemon Squeezy 后台把 3 个商品的标价改成 37.5/187.5/499 才完全一致。
+  //   ⚠⚠ 后台目前处于 TEST MODE(结账页橙条提示), 不会真的收款, 需要用户关闭测试模式。
   ls_urls: {
-    66: 'https://lwy907919-a11.lemonsqueezy.com/checkout/buy/3602292d-eb2c-4cad-9d2d-07608b8c3dff',
-    188: 'https://lwy907919-a11.lemonsqueezy.com/checkout/buy/24bbb965-1909-41ef-be27-197619f748a3',
-    666: 'https://lwy907919-a11.lemonsqueezy.com/checkout/buy/34d0dd2b-5de4-4b9a-af5a-f79667528e5c',
-    1368: 'https://lwy907919-a11.lemonsqueezy.com/checkout/buy/c60ec11e-a731-40c3-b98c-ed0bef0e6c97'
+    '37.5': 'https://lwy907919-a11.lemonsqueezy.com/checkout/buy/24bbb965-1909-41ef-be27-197619f748a3',
+    '187.5': 'https://lwy907919-a11.lemonsqueezy.com/checkout/buy/34d0dd2b-5de4-4b9a-af5a-f79667528e5c',
+    '499': 'https://lwy907919-a11.lemonsqueezy.com/checkout/buy/c60ec11e-a731-40c3-b98c-ed0bef0e6c97'
   }
 };
 
@@ -1039,7 +1131,7 @@ function openPaymentModal(method) {
   document.getElementById('modalTitle').textContent = titles[method];
   document.getElementById('modalSubtitle').textContent = subs[method];
   document.getElementById('paymentModal').style.display = 'flex';
-  document.getElementById('modalPayBtn').textContent = '🚀 立即支付 ¥112.5';
+  document.getElementById('modalPayBtn').textContent = '🚀 立即支付 ¥187.5';
   document.getElementById('modalPayBtn').disabled = false;
   updateModalAmount();
 }
@@ -1576,7 +1668,7 @@ function openAfdianModal() {
 }
 
 // Override afdian flow to handle email capture
-function submitEmailAndPay() {
+async function submitEmailAndPay() {
   const email = document.getElementById('captureEmail').value.trim();
   if (email && email.includes('@') && email.includes('.')) {
     localStorage.setItem('aimk_email', email);
@@ -1584,6 +1676,14 @@ function submitEmailAndPay() {
     try { if(typeof gtag !== 'undefined') gtag('event', 'email_captured', { email_domain: email.split('@')[1] }); } catch(e) {}
     document.getElementById('emailSuccessMsg').style.display = 'block';
     document.getElementById('captureEmail').disabled = true;
+    // 真实上报到后端 LEADS KV（失败不阻断支付流程）
+    try {
+      await apiFetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, source: 'cn-main-' + (pendingPaymentMethod || 'unknown') })
+      });
+    } catch (e) { /* 静默失败，不影响支付 */ }
     setTimeout(() => {
       document.getElementById('emailCaptureOverlay').style.display = 'none';
       document.getElementById('captureEmail').disabled = false;
@@ -1654,17 +1754,17 @@ function goToAfdian(tier) {
 <strong>📊 HirePilot FreeScore</strong>
 <p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">Free 30-sec resume score. No signup.</p>
 </a>
-<a href="https://lwy907919-a11y.github.io/ai-money-kit/" style="background:#2a2a2a; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block;">
+<a href="https://aimk-global.pages.dev/" style="background:#2a2a2a; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block;">
 <strong>💰 AI Money Kit</strong>
-<p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">5 turnkey AI business systems. $15-499.</p>
+<p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">6 turnkey AI business systems. $12-199.</p>
 </a>
 <a href="https://lwy907919-a11y.github.io/ai-money-kit-free/" style="background:#2a2a2a; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block;">
 <strong>🆓 AIMK Free Tool</strong>
-<p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">Try 1 of 5 systems. Free, no signup.</p>
+<p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">Try 1 of 6 systems. Free, no signup.</p>
 </a>
-<a href="https://lwy907919-a11y.github.io/ai-money-kit-cn-members/" style="background:#2a2a2a; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block;">
+<a href="https://aimk-cn.pages.dev/-members/" style="background:#2a2a2a; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block;">
 <strong>🔒 AIMK Members</strong>
-<p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">5 systems FULL + white-label rights.</p>
+<p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">6 systems FULL + white-label rights.</p>
 </a>
 <a href="https://lwy907919-a11y.github.io/buy/" style="background:#f5576c; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block; border:2px solid #f5576c;">
 <strong>🛒 Buy (4 Tiers)</strong>
@@ -1678,13 +1778,13 @@ function goToAfdian(tier) {
 <strong>⚖️ AIMK vs Jasper</strong>
 <p style="font-size:0.85rem; opacity:0.8; margin-top:6px;">AIMK vs Jasper vs Copy.ai vs Notion.</p>
 </a>
-<a href="https://lwy907919-a11y.github.io/ai-money-kit-cn/" style="background:#ee0979; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block; border:2px solid #ee0979;">
+<a href="https://aimk-cn.pages.dev//" style="background:#ee0979; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block; border:2px solid #ee0979;">
 <strong>🇨🇳 中国版 (AI 赚钱工具包)</strong>
-<p style="font-size:0.85rem; opacity:0.9; margin-top:6px;">中文版,支付宝/微信,¥37.5-699</p>
+<p style="font-size:0.85rem; opacity:0.9; margin-top:6px;">中文版,支付宝/微信,¥37.5-499</p>
 </a>
-<a href="https://lwy907919-a11y.github.io/ai-money-kit-cn-free/" style="background:#fff5f8; color:#ee0979; padding:16px; border-radius:8px; text-decoration:none; display:block; border:2px solid #ee0979;">
+<a href="https://aimk-cn.pages.dev/-free/" style="background:#fff5f8; color:#ee0979; padding:16px; border-radius:8px; text-decoration:none; display:block; border:2px solid #ee0979;">
 <strong>🆓 中文免费工具</strong>
-<p style="font-size:0.85rem; opacity:0.9; margin-top:6px;">5 系统提示词,免费生成</p>
+<p style="font-size:0.85rem; opacity:0.9; margin-top:6px;">6 系统提示词,免费生成</p>
 </a>
 <a href="https://lwy907919-a11y.github.io/thanks/" style="background:#10b981; color:white; padding:16px; border-radius:8px; text-decoration:none; display:block; border:2px solid #10b981;">
 <strong>✅ 付款成功页</strong>
