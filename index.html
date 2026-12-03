@@ -875,7 +875,7 @@ async function apiFetch(pathname, options) {
 
 <div class="paypal-buy-buttons" style="background: linear-gradient(135deg, #0070ba 0%, #003087 100%); padding: 30px; border-radius: 12px; margin: 30px 0; color: white;">
 <h3 style="color:white; text-align:center; margin-bottom:8px;">🅿️ PayPal 一键购买(直接付款)</h3>
-<p style="text-align:center; opacity:0.9; margin-bottom:20px;">点下面任一档,直接用 PayPal 或信用卡付款。付完邮箱自动发资料。</p>
+<p style="text-align:center; opacity:0.9; margin-bottom:20px;">点下面任一档,直接用 PayPal 或信用卡付款。付款后 24 小时内我手动把资料发到你的付款邮箱。</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 900px; margin: 0 auto;">
 <a href="https://paypal.me/hzylw/9" target="_blank" rel="noopener" style="background:white; color:#003087; padding:14px; border-radius:8px; text-decoration:none; text-align:center; font-weight:700;">
 <div style="font-size:1.4rem; font-weight:900;">$9</div>
@@ -1015,7 +1015,7 @@ async function apiFetch(pathname, options) {
 </div>
 </div>
 
-<p style="color:#999; font-size:0.8rem; line-height:1.5; margin-top:16px;">🔒 支付由 <strong style="color:#ff6b6b;">爱发电</strong> 担保<br>支持微信/支付宝 · 自动发货到 Members Area</p>
+<p style="color:#999; font-size:0.8rem; line-height:1.5; margin-top:16px;">🔒 支付由 <strong style="color:#ff6b6b;">爱发电</strong> 担保<br>支持微信/支付宝 · 付款后我在订单消息里给你交付包的下载方式</p>
 </div>
 </div>
 <script>
@@ -1039,7 +1039,8 @@ window.AIMK_PAYMENT_CONFIG = {
   // 现在按"档位标题"1:1 对应回原商品 (老 FIXED 版里, 后台标题仍是旧口径, 这里改用商品 ID 对应
   //   Starter 档 商品 ID = 36f825a2
   //   Pro 档     商品 ID = bcd21ca0
-//   ⚠️ 爱发电后台这 3 个商品的**标题**是空的/旧口径, 且未核实自动发货文件, 需登录后台核对
+//   ✅ 2026-12-04 已登录后台核对: 3 个商品的名称 / SKU / 描述都已改成真实档位口径(¥29 / ¥199 / ¥499)。
+//   ⚠️ 但「自动发货文件」仍不可用 —— 创作者未实名认证, 后台的「添加自动回复」按钮是灰的, 只能人工在订单消息里交付。
   //   Agency 档  商品 ID = 147e1936
   // 改价后标题没变, 所以商品归属也不该变):
   //   ¥37.5  → 商品 ID 36f825a2
