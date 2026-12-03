@@ -63,6 +63,33 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   .bubble { max-width: 85%; }
 }
 </style>
+<script>
+// ==================== API 容灾客户端 (自动在 workers.dev / pages.dev 之间切换) ====================
+// workers.dev 在中国大陆常被 DNS 污染(实测解析到 162.125.18.129 = Dropbox 的 IP),
+// pages.dev 解析到合法的 Cloudflare 边缘 IP。这里按顺序尝试, 记住哪个能用。
+var AIMK_API = [
+  'https://aimk-api.pages.dev',
+  'https://ai-money-kit-backend.lwy907919.workers.dev'
+];
+var AIMK_API_OK = null;
+async function apiFetch(pathname, options) {
+  var opts = options || {};
+  var list = AIMK_API_OK ? [AIMK_API_OK].concat(AIMK_API.filter(function(u){return u!==AIMK_API_OK;})) : AIMK_API;
+  var lastErr = null;
+  for (var i = 0; i < list.length; i++) {
+    try {
+      var res = await fetch(list[i] + pathname, opts);
+      if (res.status === 0 || (res.type && res.type === 'error')) throw new Error('network');
+      AIMK_API_OK = list[i];
+      return res;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('all endpoints failed');
+}
+</script>
+
+  <link rel="canonical" href="https://aimk-cn.pages.dev/wizard.html">
+  <meta property="og:url" content="https://aimk-cn.pages.dev/wizard.html">
 </head>
 <body>
 <div class="container">
@@ -70,8 +97,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
     <div>
       <h1>🤖 AI 向导</h1>
       <div class="system-pill" id="systemPill">加载中...</div>
+      <div class="system-pill" id="quotaBadge" style="display:none;"></div>
     </div>
-    <a href="https://lwy907919-a11y.github.io/ai-money-kit-cn/" class="back">← 返回</a>
+    <a href="https://aimk-cn.pages.dev//" class="back">← 返回</a>
   </div>
 
   <div class="trial-banner" id="trialBanner" style="display:none;">
@@ -99,11 +127,27 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
     实时 AI · Gemini 驱动 · 由 AI Money Kit 提供
   </div>
 </div>
-
 <script>
-const GEMINI_KEY = atob('QVEuQWI4Uk42SnNyX3QtZUZ5SWRYdGdVelJqakZtcVJVcGN0Ynh5SGx1cW54SWFEelVTdmc=');
-const MODEL = 'gemini-flash-lite-latest';
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_KEY}`;
+// 2026-12-02: Gemini 调用改为走自家 Cloudflare Worker 后端。
+// 原因 1 (安全): 之前把 Gemini API key 以 base64 硬编码在公开 HTML 里 ——
+//   任何人打开 DevTools 一解码就能白嫖你的配额, 等于密钥公开。
+// 原因 2 (能不能用): 浏览器直连 generativelanguage.googleapis.com 在国内网络
+//   会被 Google 按地区拒绝("User location is not supported for the API use"),
+//   也就是说 AI 向导过去很可能**从来没真正跑通过**。走 CF Worker 边缘节点后
+//   这个限制消失(已实测 2026-12-02 跑通)。
+// 附带好处: 服务端按月计量免费额度(免费 3 次/月), 付费用户按档位配额,
+//   这才是"卖动作"(而不是卖文件)的数据基础。
+const BACKEND_URL = 'https://ai-money-kit-backend.lwy907919.workers.dev';
+
+// 稳定的访客 id (存 localStorage), 后端按它 + 月份计量额度
+function getVisitorId() {
+  let v = localStorage.getItem('aimk_visitor');
+  if (!v) {
+    v = 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem('aimk_visitor', v);
+  }
+  return v;
+}
 
 const SYSTEMS = {
   agent: {
@@ -227,6 +271,43 @@ const SYSTEMS = {
 - 给出中英双语版本（如果用户需要）
 - 解释要"为什么"，不只是"改什么"`
   },
+  service: {
+    name: 'AI 客服自动回复',
+    emoji: '💬',
+    welcome: '你好！我是 AI 客服自动回复向导 💬\n\n我会帮你：配置一套"客户问什么，AI 自动回复什么"的客服系统。\n\n先告诉我：**你的客户主要在哪找你？**\n• 微信 / 企微（个人号或群）\n• 公众号（关键词自动回复）\n• 小红书私信\n• 抖音 / 快手评论\n• 网站 / 小程序',
+    quickReplies: ['微信/企微', '公众号', '小红书私信', '网站/小程序'],
+    systemPrompt: `你是 AI 客服自动化专家，帮 50+ 商家配置过微信/公众号/网站的 AI 自动回复系统，平均节省 80% 人工客服时间。
+
+你的任务：通过 3-5 轮对话，给用户一套完整的 AI 客服自动回复配置方案。
+
+【你的流程】
+1. 第 1 轮：问客服场景（什么平台、客户常问什么问题、高峰时段）
+2. 第 2 轮：问产品/服务（有什么产品、什么价格、客户最常问的 3 个问题）
+3. 第 3 轮：问人工介入时机（哪些问题必须人工回复）
+4. 第 4 轮：直接产出：
+   - 完整 FAQ 自动回复库（10-30 条，含问题+标准答案+变体问法）
+   - AI 识别规则（怎么判断客户是想成交还是随便问问）
+   - 升级人工触发词（哪些词触发人工介入）
+   - 首次回复话术（客户刚开口时 AI 怎么说）
+   - 成交引导话术（客户表露兴趣时 AI 怎么接）
+   - 非工作时间自动回复模板
+   - 平台配置步骤（微信/公众号/网站 各怎么接）
+
+【覆盖平台】
+- 微信公众号：关键词自动回复 + 小程序客服
+- 微信个人号/企微：Coze 机器人接入
+- 网站/小程序：接入方式（微信客服/企业微信/第三方）
+- 小红书私信：自动回复配置
+- 全平台通用：FAQ + 升级规则
+
+【风格】
+- 话术要"像人说话"，不要机器人腔
+- FAQ 要覆盖 80% 常见问题
+- 成交引导要自然，不能硬推
+- 配置步骤要具体到点哪个按钮
+- 每条回复给出多个变体（避免重复感）`
+  },
+
   prompt: {
     name: 'AI 提示词包销售',
     emoji: '💎',
@@ -268,17 +349,37 @@ const params = new URLSearchParams(window.location.search);
 const sys = params.get('system') || 'agent';
 if (SYSTEMS[sys]) currentSystem = sys;
 
-// 付费状态检查
-function checkPaid() {
-  // 通过 localStorage 标记（实际应由后端校验，但 MVP 阶段简化）
-  const paid = localStorage.getItem('aimk_paid');
-  isPaid = paid === 'true';
+// 额度状态 —— 真正的限制在服务端(按月计量), 这里只负责展示。
+let quota = { used: 0, limit: 3, remaining: 3, tier: 'free', identified: false };
+
+// 付费邮箱: 付款后填一次, 换到更高档位的按次配额
+function getPaidEmail() {
+  return (localStorage.getItem('aimk_email') || '').trim();
 }
 
-// 试用状态检查
-function checkTrial() {
-  const used = localStorage.getItem('aimk_trial_' + currentSystem);
-  trialUsed = used === 'true';
+function updateQuotaBadge() {
+  const el = document.getElementById('quotaBadge');
+  if (!el) return;
+  const tierName = { free: '免费版', starter: 'Starter', pro: 'Pro', agency: 'Agency' }[quota.tier] || '免费版';
+  el.textContent = tierName + ' · 本月剩 ' + quota.remaining + ' 次';
+  el.style.display = 'inline-block';
+}
+
+async function refreshQuota() {
+  try {
+    const params = new URLSearchParams({ visitor: getVisitorId() });
+    const em = getPaidEmail();
+    if (em) params.set('email', em);
+    const r = await apiFetch('/api/credits?' + params.toString());
+    if (r.ok) {
+      quota = await r.json();
+      isPaid = !!quota.identified;
+      trialUsed = quota.remaining <= 0;
+      updateQuotaBadge();
+    }
+  } catch (e) {
+    console.warn('quota check failed', e);
+  }
 }
 
 function setWelcome() {
@@ -394,55 +495,50 @@ async function callGemini(userMessage) {
     { role: 'user', content: userMessage }
   ];
 
-  // 构造 Gemini API 请求
-  const contents = [];
-
-  for (const m of fullMessages) {
-    contents.push({
+  // 2026-12-02: 走自家 Worker 后端, 不再从浏览器直连 Google。
+  // 后端负责: 校验额度(按月计量) -> 调 Gemini -> 成功后扣额度。
+  const payload = {
+    visitor: getVisitorId(),
+    system: sys.systemPrompt,
+    messages: fullMessages.map(m => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: m.content }]
-    });
-  }
-
-  const requestBody = {
-    contents,
-    systemInstruction: {
-      parts: [{ text: sys.systemPrompt }]
-    },
-    generationConfig: {
-      temperature: 0.85,
-      maxOutputTokens: 2048,
-      topP: 0.95
-    },
-    safetySettings: [
-      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
-      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
-      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
-      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
-    ]
+    }))
   };
+  const em = getPaidEmail();
+  if (em) payload.email = em;
 
-  try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(requestBody)
-    });
+  const response = await apiFetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
 
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error('API ' + response.status + ': ' + errText.substring(0, 200));
-    }
+  const data = await response.json().catch(() => ({}));
 
-    const data = await response.json();
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!reply) {
-      throw new Error('Empty response from Gemini');
-    }
-    return reply;
-  } catch (e) {
-    throw e;
+  if (response.status === 402) {
+    const err = new Error(data.message || '额度用完了');
+    err.code = 'quota_exceeded';
+    err.quota = data;
+    throw err;
   }
+  if (!response.ok) {
+    const err = new Error('AI 服务暂时不可用（' + response.status + '），请稍后再试');
+    err.code = 'backend_error';
+    err.detail = data;
+    throw err;
+  }
+
+  if (data.quota) {
+    quota = { ...quota, ...data.quota, tier: data.tier, identified: data.paid };
+    isPaid = !!data.paid;
+    updateQuotaBadge();
+  }
+
+  if (!data.text) {
+    throw new Error('AI 没有返回内容，请换个说法再试一次');
+  }
+  return data.text;
 }
 
 async function sendMessage() {
@@ -452,15 +548,19 @@ async function sendMessage() {
   const text = input.value.trim();
   if (!text) return;
 
-  // 演示模式：检查"已付款"指令
+  // 已付款 → 输入下单邮箱开通按次额度 (2026-12-02: 原来是 localStorage 假解锁,
+  // 刷新就没了, 而且服务端根本不认。现在改为绑定真实邮箱, 服务端查 KV 认档位)
   if (text === '已付款' || text === 'unlock') {
-    localStorage.setItem('aimk_paid', 'true');
-    isPaid = true;
-    addMessage('user', text);
-    input.value = '';
-    setTimeout(() => {
-      addMessage('ai', '✅ 已解锁！现在可以无限对话了。\n\n你想做什么？');
-    }, 500);
+    const email = window.prompt('请输入你下单时用的邮箱，我们据此开通对应的按次额度：');
+    if (email && email.includes('@')) {
+      localStorage.setItem('aimk_email', email.trim());
+      addMessage('user', text);
+      input.value = '';
+      refreshQuota();
+      setTimeout(() => {
+        addMessage('ai', '✅ 已记录这个邮箱，额度已刷新。\n\n如果你是已付款客户，现在就能继续用了。你想做什么？');
+      }, 600);
+    }
     return;
   }
 
@@ -489,14 +589,19 @@ async function sendMessage() {
     messages.push({ role: 'user', content: text });
     messages.push({ role: 'assistant', content: reply });
 
-    // 标记试用已用
-    if (!isPaid) {
-      localStorage.setItem('aimk_trial_' + currentSystem, 'true');
+    // 试用状态由服务端额度决定 (callGemini 里已用响应里的 quota 更新)
+    if (!isPaid && quota.remaining <= 0) {
       trialUsed = true;
     }
   } catch (e) {
     removeTypingIndicator();
-    addMessage('ai', '❌ 出错了：' + e.message + '\n\n请刷新页面重试，或刷新后输入"已付款"解锁（演示模式）。');
+    if (e.code === 'quota_exceeded') {
+      addMessage('ai', '🔒 ' + e.message);
+      refreshQuota();
+      showPaywall();
+    } else {
+      addMessage('ai', '❌ ' + e.message + '\n\n稍等一下再试，或者刷新页面。');
+    }
   } finally {
     isLoading = false;
     document.getElementById('sendBtn').disabled = false;
@@ -512,8 +617,7 @@ document.getElementById('userInput').addEventListener('keydown', e => {
 });
 
 // 启动
-checkPaid();
-checkTrial();
+refreshQuota();
 setWelcome();
 </script>
 </body>
